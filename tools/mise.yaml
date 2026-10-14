@@ -15,3 +15,6 @@ env:
     separator: ":"
 
 verify: mise --version
+
+agent_note: |
+  Use mise to install any tool not available via the OS package manager.
