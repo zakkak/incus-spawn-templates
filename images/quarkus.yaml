@@ -7,7 +7,7 @@ tools:
   - graalvm
   - mvnd
   - jasolo
-default-action: claude
+default-action: pi
 packages:
   # The quarkus build literally requires unzip to be available
  - unzip
