@@ -6,8 +6,9 @@ tools:
   - maven-3
   - graalvm
   - zmx
-default-action: claude
-workdir: ~/incus-spawn
+  - pi:
+
+default-action: pi
 packages:
   - java-25-openjdk-devel
   - java-25-openjdk-javadoc

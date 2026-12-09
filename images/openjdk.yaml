@@ -9,7 +9,6 @@ description: OpenJDK development (Fedora's java-latest-openjdk as boot JDK + bui
 # provide that we still want is re-declared explicitly below.
 parent: tpl-minimal
 tools:
-  - claude
   - gh
   - tmux
   - starship
