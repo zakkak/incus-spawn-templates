@@ -9,11 +9,15 @@ host-resources:
   #   mode: readonly
   - source: ~/.claude/CLAUDE.md
     mode: readonly
+  - source: ~/.pi/agent/AGENTS.md
+    mode: readonly
   - source: ~/.claude/plugins/
     mode: readonly
   - source: ~/.emacs.d/init.el
     mode: readonly
   - source: ~/.tmux.conf
+    mode: readonly
+  - source: ~/.tmux/plugins
     mode: readonly
 
 workdir: ~/
@@ -22,8 +26,12 @@ tools:
   - vscode-remote
   - sshd
   - mise
+  - herdr
   - zmx:
       auto_attach: "false"
+  - pi:
+      provider: openai
+      model: gpt-6.2-sol
 
 repos:
   - host-source: ~/code/incus-spawn
@@ -66,4 +74,3 @@ repos:
     prime: |
       git remote add upstream https://github.com/Karm/mandrel-integration-tests
       git remote add origin https://github.com/zakkak/mandrel-integration-tests
-
