@@ -46,12 +46,19 @@ repos:
     path: ~/incus-spawn
     prime: mvn package -DskipTests -B
   - url: https://github.com/Sanne/incus-spawn-templates/
+    depth: 10
   - url: https://github.com/Sanne/incus-spawn-images/
+    depth: 10
   - url: https://github.com/Sanne/homebrew-tap.git
+    depth: 10
   - url: https://github.com/Sanne/isx-apt-releases.git
-    depth: 1
+    depth: 10
   - url: https://github.com/tamboui/tamboui
+    depth: 10
   - url: https://github.com/quarkusio/quarkus.git
+    depth: 10
+  - url: https://github.com/Sanne/isx-presentations/
+    depth: 10
 agent_note: |
    This very environment is running within an instance of isx
    For real Incus validation, run `./install.sh` then `scripts/local-incus.sh`.
