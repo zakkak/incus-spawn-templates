@@ -40,6 +40,7 @@ isx branch my-feature --from tpl-quarkus
 | `tpl-isx-claude` | `tpl-isx-base` | Claude Code, herdr, zmx; opens in Claude |
 | `tpl-isx-review` | `tpl-isx-claude` | Reviews isx changes through a read-only GitHub account: it cannot push |
 | `tpl-graalvm-dev` | `tpl-dev` | GraalVM development — `mx`, labsjdk, the `oracle/graal` source |
+| `tpl-mandrel-firstmate-oss` | `tpl-mandrel-dev-oss` | Mandrel development plus [firstmate](https://github.com/kunchenguid/firstmate) — the `isx` branch of [zakkak/firstmate](https://github.com/zakkak/firstmate) cloned to `~/firstmate`, its toolchain preinstalled, Claude Code starting there |
 
 Most templates inherit the `tpl-java` chain, which provides JDK 25, Maven, Podman, GitHub CLI, Starship, and tmux. That chain has no Claude Code: the templates under `tpl-mydev` get it from there, `tpl-isx-claude` and `tpl-isx-review` from `tpl-isx-claude`, and `tpl-graalvm-dev` has none.
 
@@ -101,6 +102,7 @@ account. Any template whose instances must not change GitHub can pin the same ac
 | `pinchtab` | [PinchTab](https://github.com/pinchtab/pinchtab) browser control for agents — headless Chromium, the `pinchtab` skill (params: `allowed_domains`, `mcp`) |
 | `mise` | mise tool version manager (from the jdxcode/mise COPR, shims on PATH) |
 | `omp` | [omp](https://omp.sh/) — Pi's fork with a Rust core, installed as a self-contained binary |
+| `firstmate` | [firstmate](https://github.com/kunchenguid/firstmate)'s toolchain — treehouse, no-mistakes and the AXI CLIs, pinned, with their agent hooks set up |
 
 ### Coding with omp
 

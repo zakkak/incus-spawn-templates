@@ -1,0 +1,68 @@
+name: firstmate
+description: firstmate toolchain — treehouse 3.1.8, no-mistakes 1.106.1, the AXI CLIs
+
+# What firstmate's `bin/fm-bootstrap.sh` checks for and offers to install
+# (`install_cmd()`), preinstalled so an instance starts ready to run it. tmux,
+# gh and claude come from the template chain. The firstmate checkout itself is
+# a `repos` entry of the template: a tool cannot declare one.
+packages:
+  - git
+  - jq
+  - nodejs
+  - nodejs-npm
+
+# Upstream installs both with a `curl | sh` script that takes the latest
+# release. The release tarballs it downloads are taken directly instead, pinned
+# with the checksums each release publishes in `checksums.txt`. Both versions
+# are above the floors fm-bootstrap.sh enforces (treehouse 3.0.1, no-mistakes
+# 1.46.0); `treehouse update` and `no-mistakes update` take newer builds.
+downloads:
+  - url: https://github.com/kunchenguid/treehouse/releases/download/v3.1.8/treehouse-v3.1.8-linux-amd64.tar.gz
+    sha256: bd6227d909ba8046263ae5d4e072ccbcf43010cac9d7289b1262126510edfeed
+    extract: /opt/treehouse
+    links:
+      /opt/treehouse/treehouse: /usr/local/bin/treehouse
+    arch: x86_64
+  - url: https://github.com/kunchenguid/treehouse/releases/download/v3.1.8/treehouse-v3.1.8-linux-arm64.tar.gz
+    sha256: 3d1c02c8ab13049709ace66be51d99b72fe7b6d0b73d0d0efd90f226e1aa87d1
+    extract: /opt/treehouse
+    links:
+      /opt/treehouse/treehouse: /usr/local/bin/treehouse
+    arch: aarch64
+  - url: https://github.com/kunchenguid/no-mistakes/releases/download/v1.106.1/no-mistakes-v1.106.1-linux-amd64.tar.gz
+    sha256: fbf131356a278623a509b6b50ecb39c5375b1a82e7dcfc48e42d10e761416d1e
+    extract: /opt/no-mistakes
+    links:
+      /opt/no-mistakes/no-mistakes: /usr/local/bin/no-mistakes
+    arch: x86_64
+  - url: https://github.com/kunchenguid/no-mistakes/releases/download/v1.106.1/no-mistakes-v1.106.1-linux-arm64.tar.gz
+    sha256: 8529f37d3b11a213abe9162851e84208e9c12e9d8ebf830e037f05e00558a656
+    extract: /opt/no-mistakes
+    links:
+      /opt/no-mistakes/no-mistakes: /usr/local/bin/no-mistakes
+    arch: aarch64
+
+run:
+  # The binaries live under /opt, so self-updates run as agentuser.
+  - chown -R agentuser:agentuser /opt/treehouse /opt/no-mistakes
+  - >-
+    npm install -g
+    gh-axi@0.1.53
+    chrome-devtools-axi@0.1.46
+    lavish-axi@0.1.100
+    tasks-axi@0.2.6
+    quota-axi@0.1.74
+
+# `setup hooks` writes SessionStart hooks into the user configs of Claude Code
+# (~/.claude/settings.json), Codex and OpenCode. A child template that lists
+# `claude` again rewrites ~/.claude/settings.json and drops them; rerun these
+# commands there.
+run_as_user:
+  - gh-axi setup hooks
+  - chrome-devtools-axi setup hooks
+  - lavish-axi setup hooks
+
+verify: >-
+  treehouse --version && no-mistakes --version && gh-axi --version &&
+  chrome-devtools-axi --version && lavish-axi --version &&
+  tasks-axi --version && quota-axi --version

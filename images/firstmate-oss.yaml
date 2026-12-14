@@ -1,0 +1,17 @@
+name: tpl-firstmate-oss
+description: Mandrel development with Claude OSS, ready to run firstmate
+parent: tpl-mandrel-dev-oss
+
+tools:
+  - firstmate
+
+repos:
+  - url: https://github.com/zakkak/firstmate.git
+    path: ~/firstmate
+    branch: isx
+    remotes:
+      upstream: https://github.com/kunchenguid/firstmate.git
+
+# The inherited `claude` default action starts in the working directory, and
+# firstmate runs from its checkout.
+workdir: ~/firstmate
