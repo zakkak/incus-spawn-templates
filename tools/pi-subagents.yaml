@@ -1,0 +1,7 @@
+name: pi-subagents
+description: Install nicobailon's pi-subagents extension for Pi
+requires:
+  - pi
+run_as_user:
+  - pi install npm:pi-subagents
+verify: pi list | grep -q pi-subagents

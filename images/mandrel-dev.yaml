@@ -32,6 +32,7 @@ tools:
   - pi:
       provider: openai
       model: gpt-6.2-sol
+  - pi-subagents
 
 repos:
   - host-source: ~/code/incus-spawn
